@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>足球竞猜 · 真实思考与判断</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: #fafaf9;
+      color: #1c1917;
+      line-height: 1.7;
+      font-weight: 400;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* hero */
+    .hero {
+      padding-top: 80px;
+      padding-bottom: 56px;
+      text-align: left;
+      border-bottom: 1px solid #e7e5e4;
+    }
+
+    .hero h1 {
+      font-size: 2.6rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: #1c1917;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: #57534e;
+      max-width: 580px;
+    }
+
+    /* 共同 section */
+    section {
+      padding: 56px 0;
+      border-bottom: 1px solid #e7e5e4;
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    h2 {
+      font-size: 1.6rem;
+      font-weight: 450;
+      letter-spacing: -0.01em;
+      margin-bottom: 20px;
+      color: #1c1917;
+    }
+
+    h3 {
+      font-size: 1.1rem;
+      font-weight: 500;
+      margin-bottom: 6px;
+      color: #292524;
+    }
+
+    p, li {
+      color: #44403c;
+    }
+
+    p {
+      margin-bottom: 16px;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 20px 0 10px;
+    }
+
+    li {
+      padding-left: 20px;
+      position: relative;
+      margin-bottom: 10px;
+    }
+
+    li::before {
+      content: "—";
+      position: absolute;
+      left: 0;
+      color: #a8a29e;
+    }
+
+    /* 卡片式优势 */
+    .advantage-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin: 16px 0 8px;
+    }
+
+    .advantage-card {
+      background: white;
+      border: 1px solid #e7e5e4;
+      border-radius: 12px;
+      padding: 24px 20px;
+      transition: box-shadow 0.2s ease;
+    }
+
+    .advantage-card:hover {
+      box-shadow: 0 6px 16px rgba(0,0,0,0.03);
+    }
+
+    .advantage-card h3 {
+      margin-bottom: 4px;
+    }
+
+    .advantage-card p {
+      font-size: 0.95rem;
+      margin-bottom: 0;
+      color: #57534e;
+    }
+
+    /* 说明区 */
+    .note-box {
+      background: white;
+      border-left: 3px solid #d6d3d1;
+      padding: 20px 24px;
+      border-radius: 0 10px 10px 0;
+      margin: 16px 0 10px;
+    }
+
+    .note-box p {
+      margin-bottom: 0;
+      font-size: 0.98rem;
+    }
+
+    /* FAQ 摘要 */
+    .faq-item {
+      margin-bottom: 22px;
+    }
+
+    .faq-item .q {
+      font-weight: 500;
+      color: #292524;
+      margin-bottom: 4px;
+    }
+
+    .faq-item .a {
+      color: #57534e;
+      font-size: 0.98rem;
+      padding-left: 0;
+    }
+
+    .faq-item .a p {
+      margin-bottom: 6px;
+    }
+
+    /* 底部 */
+    footer {
+      padding: 48px 0 56px;
+      text-align: left;
+      border-top: 1px solid #e7e5e4;
+    }
+
+    footer p {
+      font-size: 0.95rem;
+      color: #78716c;
+      margin-bottom: 6px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 28px;
+      margin-top: 12px;
+    }
+
+    .footer-links a {
+      color: #292524;
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.15s;
+      font-size: 0.95rem;
+    }
+
+    .footer-links a:hover {
+      border-bottom-color: #a8a29e;
+    }
+
+    /* 链接嵌入样式 */
+    .inline-link {
+      color: #1c1917;
+      text-decoration: underline;
+      text-decoration-color: #cac6c1;
+      text-underline-offset: 3px;
+      transition: text-decoration-color 0.2s;
+    }
+
+    .inline-link:hover {
+      text-decoration-color: #1c1917;
+    }
+
+    /* 响应式 */
+    @media (max-width: 540px) {
+      .hero h1 { font-size: 2rem; }
+      .advantage-grid { grid-template-columns: 1fr; }
+      .page { padding: 0 16px; }
+      .hero { padding-top: 50px; padding-bottom: 40px; }
+      section { padding: 40px 0; }
+      footer { padding: 36px 0 44px; }
+    }
+
+    @media (max-width: 400px) {
+      .hero h1 { font-size: 1.7rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- hero -->
+    <header class="hero">
+      <h1>竞猜不止是运气</h1>
+      <p>足球世界充满变数，每一次判断都值得认真对待。我们围绕真实赛况与逻辑分析，为爱好者提供一种更沉静的参与方式。</p>
+    </header>
+
+    <!-- 优势区：卡片 -->
+    <section>
+      <h2>为什么这样判断</h2>
+      <div class="advantage-grid">
+        <div class="advantage-card">
+          <h3>数据背景</h3>
+          <p>关注近期状态、交锋记录、阵容轮换等基础信息，不依赖直觉或情绪。</p>
+        </div>
+        <div class="advantage-card">
+          <h3>情景思考</h3>
+          <p>考虑比赛的重要性、主客场氛围、赛程密度等容易被忽略的因素。</p>
+        </div>
+        <div class="advantage-card">
+          <h3>克制表达</h3>
+          <p>不渲染赔率，不鼓吹必然结果。每个判断都留有讨论的余地。</p>
+        </div>
+        <div class="advantage-card">
+          <h3>持续关注</h3>
+          <p>足球是动态的，联赛走势、伤病、战术变化都会影响走向。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 说明区：一个简单的叙述段落 + 引用式框 -->
+    <section>
+      <h2>关于竞猜这件事</h2>
+      <p>很多人把足球竞猜简单归为“猜输赢”，但实际上，它更像是一种基于信息的推理过程。了解一支球队近五场的表现、核心球员是否休息、教练在关键战中的习惯，都会让判断更有依据。</p>
+      <div class="note-box">
+        <p>我们更愿意把它看作一种思考练习：在不确定中寻找相对清晰的线索，然后做出自己的选择。结果不是唯一重要的事，思考的过程同样值得记录。</p>
+      </div>
+      <p style="margin-top: 18px;">如果你也习惯先观察、再判断，或许会在这里找到一些共鸣。关于<a href="https://zhs-guessscore.com" class="inline-link">足球竞猜</a>，不同的人有不同的方式，但保持理性永远是一条基本共识。</p>
+    </section>
+
+    <!-- FAQ 摘要  -->
+    <section>
+      <h2>一些常见疑问</h2>
+
+      <div class="faq-item">
+        <div class="q">竞猜需要很强的专业知识吗？</div>
+        <div class="a"><p>不一定。了解基本规则和球队近况就能开始。随着关注增多，判断自然会变得更细致。重要的是保持开放心态，不盲从。</p></div>
+      </div>
+
+      <div class="faq-item">
+        <div class="q">如何面对判断失误？</div>
+        <div class="a"><p>足球中冷门是常态。把每次竞猜看作一次观察记录，而不是非赢不可的赌注。复盘比结果更有长期价值。</p></div>
+      </div>
+
+      <div class="faq-item">
+        <div class="q">你们和那些赔率网站有什么不同？</div>
+        <div class="a"><p>我们不提供实时赔率或投注引导，只讨论比赛本身的逻辑与可能性。更接近一种内容阅读体验，而非交易工具。</p></div>
+      </div>
+
+      <p style="margin-top: 12px; font-size: 0.95rem; color: #78716c;">如果你还有其它问题，或者想聊聊某场比赛的看法，随时可以看看站内更详细的讨论。</p>
+    </section>
+
+    <!-- 底部链接区 -->
+    <footer>
+      <p style="font-weight: 450;">另一种看球的方式</p>
+      <p>不喧哗，不盲从。基于事实与推理，回归足球本身的判断乐趣。</p>
+      <div class="footer-links">
+        <a href="https://zhs-guessscore.com">足球竞猜</a>
+        <a href="https://zhs-guessscore.com" style="text-decoration: none; border-bottom: 1px solid #d6d3d1;">足球竞猜</a>
+        <a href="https://zhs-guessscore.com" style="text-decoration: none; border-bottom: 1px solid #d6d3d1;">足球竞猜</a>
+        <a href="https://zhs-guessscore.com" style="text-decoration: none; border-bottom: 1px solid #d6d3d1;">足球竞猜</a>
+      </div>
+      <p style="margin-top: 24px; font-size: 0.85rem; color: #a8a29e;">© 2025  ·  zhs-guessscore.com</p>
+    </footer>
+
+  </div>
+</body>
+</html>
