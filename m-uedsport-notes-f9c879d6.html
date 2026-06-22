@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ued体育 · 运动信息聚合页</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background-color: #f8f9fb;
+      color: #1c2026;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    .page-wrap {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 4rem;
+    }
+    /* 极简留白与细线分隔 */
+    section {
+      margin-top: 3.2rem;
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid #e0e3e8;
+      margin: 2.8rem 0;
+    }
+    h1 {
+      font-size: 2.4rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.2rem;
+      color: #0f1219;
+    }
+    .subhead {
+      font-size: 1.05rem;
+      color: #58606e;
+      margin-top: 0.3rem;
+      margin-bottom: 1.5rem;
+      font-weight: 380;
+    }
+    h2 {
+      font-size: 1.35rem;
+      font-weight: 500;
+      margin-bottom: 1rem;
+      color: #1b212b;
+      letter-spacing: -0.01em;
+    }
+    h3 {
+      font-size: 1.1rem;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+      color: #262e3b;
+    }
+    p {
+      margin-bottom: 1.1rem;
+      font-size: 1rem;
+      color: #2d343f;
+    }
+    .intro-highlight {
+      background: #ffffff;
+      padding: 2rem 2rem 1.8rem;
+      border-radius: 16px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.02);
+      margin: 1.8rem 0 2.2rem;
+      border: 1px solid #eef0f3;
+    }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.6rem;
+      margin: 1.5rem 0 0.8rem;
+    }
+    .feature-item {
+      background: #ffffff;
+      padding: 1.3rem 1.2rem 1.1rem;
+      border-radius: 14px;
+      border: 1px solid #eef0f3;
+      transition: box-shadow 0.2s;
+    }
+    .feature-item:hover {
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.02);
+    }
+    .feature-item p {
+      font-size: 0.92rem;
+      margin-bottom: 0;
+      color: #3b4452;
+    }
+    .badge {
+      display: inline-block;
+      background: #eef1f6;
+      border-radius: 30px;
+      padding: 0.2rem 0.9rem;
+      font-size: 0.74rem;
+      font-weight: 450;
+      color: #2e3849;
+      letter-spacing: 0.01em;
+      margin-right: 0.4rem;
+    }
+    .scenario-list {
+      list-style: none;
+      margin: 1rem 0 0.5rem;
+    }
+    .scenario-list li {
+      position: relative;
+      padding-left: 1.8rem;
+      margin-bottom: 0.9rem;
+      font-size: 0.96rem;
+      color: #2a3340;
+    }
+    .scenario-list li::before {
+      content: "·";
+      position: absolute;
+      left: 0.6rem;
+      color: #7b8799;
+      font-weight: 600;
+    }
+    .faq-summary {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 1.7rem 1.8rem;
+      border: 1px solid #eef0f3;
+      margin-top: 2.2rem;
+    }
+    .faq-q {
+      font-weight: 500;
+      margin-top: 1.2rem;
+      margin-bottom: 0.2rem;
+      color: #191f2a;
+    }
+    .faq-q:first-of-type {
+      margin-top: 0.3rem;
+    }
+    .faq-a {
+      color: #4a5464;
+      font-size: 0.94rem;
+      margin-bottom: 1.1rem;
+    }
+    .tiny-note {
+      font-size: 0.85rem;
+      color: #657083;
+      border-left: 3px solid #d4dae3;
+      padding-left: 1rem;
+      margin: 1.8rem 0 0.2rem;
+    }
+    a {
+      color: #1c4f9c;
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.15s;
+    }
+    a:hover {
+      border-bottom-color: #1c4f9c;
+    }
+    .button-mild {
+      display: inline-block;
+      background-color: #ffffff;
+      border: 1px solid #d1d7e0;
+      border-radius: 40px;
+      padding: 0.5rem 1.6rem;
+      font-size: 0.9rem;
+      font-weight: 450;
+      color: #1c2026;
+      margin-top: 0.2rem;
+      transition: background 0.15s, border 0.15s;
+      text-decoration: none;
+      border-bottom: 1px solid #d1d7e0;
+    }
+    .button-mild:hover {
+      background-color: #f0f3f9;
+      border-color: #b6bfcc;
+    }
+    footer {
+      margin-top: 3.8rem;
+      font-size: 0.8rem;
+      color: #7e8a9c;
+      text-align: center;
+      border-top: 1px solid #e6eaf0;
+      padding-top: 2rem;
+    }
+    @media (max-width: 540px) {
+      .page-wrap {
+        padding: 2rem 1.2rem 3rem;
+      }
+      h1 {
+        font-size: 2rem;
+      }
+      .feature-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+      .intro-highlight {
+        padding: 1.5rem 1.2rem;
+      }
+      .faq-summary {
+        padding: 1.3rem 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrap">
+    <header>
+      <h1>ued体育</h1>
+      <div class="subhead">运动信息 · 简明聚合 · 依需使用</div>
+    </header>
+
+    <section>
+      <p>如果你正在找某个体育项目的最新动态、比赛日程，或者只是想快速了解一个运动社区的常见讨论方向，<a href="https://m-uedsport.com">ued体育</a> 或许是一个不错的起点。它更像是一个运动资讯的集合页面，把分散的信息用相对直接的方式组织到一起——省去在多个平台之间跳转的麻烦。</p>
+    </section>
+
+    <div class="intro-highlight">
+      <h2>摘要 · 它解决什么问题</h2>
+      <p>简单来说，这个站点帮你把不同运动项目的公开信息（赛程、结果、队伍动态等）浓缩在一个地方。你不用自己记七八个网站，只需要打开 <a href="https://m-uedsport.com">ued体育</a>，就能获得一个相对全面的视角。当然，它不生产原始数据，而是做信息的筛选与呈现。</p>
+    </div>
+
+    <section>
+      <h2>三个亮点</h2>
+      <div class="feature-grid">
+        <div class="feature-item">
+          <span class="badge">聚合</span>
+          <h3>多项目覆盖</h3>
+          <p>足球、篮球、网球、电竞等主流运动均包含在内，信息维度较广，适合日常快速浏览。</p>
+        </div>
+        <div class="feature-item">
+          <span class="badge">轻量</span>
+          <h3>页面简洁</h3>
+          <p>没有大量广告或弹窗干扰，内容层级清晰，可以直奔你关心的板块。</p>
+        </div>
+        <div class="feature-item">
+          <span class="badge">更新</span>
+          <h3>动态内容</h3>
+          <p>赛程与结果会随公开数据更新，适合赛前看一眼对阵，赛后回顾比分。</p>
+        </div>
+        <div class="feature-item">
+          <span class="badge">移动优先</span>
+          <h3>适配手机</h3>
+          <p>页面针对手机屏幕做了布局优化，碎片时间刷一下很方便。</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>使用建议 · 怎么用更顺手</h2>
+      <ul class="scenario-list">
+        <li><strong>赛前快速浏览</strong> —— 比赛日之前，打开 <a href="https://m-uedsport.com">ued体育</a> 扫一眼焦点战时间，规划观看安排。</li>
+        <li><strong>赛后结果查询</strong> —— 没看直播？来这里看终场比分和相关数据，比自己翻社交网络高效。</li>
+        <li><strong>多项目切换</strong> —— 如果你同时关注足球和篮球联赛，在这个页面里就能完成切换，不用分别打开不同应用。</li>
+        <li><strong>作为信息参考</strong> —— 结合官方渠道一起看，这里提供的信息可以作为补充，帮你形成更完整的判断。</li>
+      </ul>
+      <div class="tiny-note">
+        提示：任何体育数据源都可能存在延迟或误差，关键决策请以权威机构发布为准。<br>
+        本页仅做功能展示，不构成任何投注或操作建议。
+      </div>
+    </section>
+
+    <hr>
+
+    <section>
+      <h2>常见问题摘要</h2>
+      <div class="faq-summary">
+        <div class="faq-q">这个站收费吗？</div>
+        <div class="faq-a">目前浏览所有公开信息都是免费的，没有隐藏付费墙。页面中可能会有合作方推荐位，但不会强制干扰阅读。</div>
+        <div class="faq-q">信息更新频率如何？</div>
+        <div class="faq-a">根据公开数据源的推送节奏，重要比赛的结果通常会在结束后几小时内更新。非热门赛事可能会有延迟。</div>
+        <div class="faq-q">移动端体验怎么样？</div>
+        <div class="faq-a">页面专门适配了手机屏幕，按钮和文字大小都经过调整，横竖屏都能正常使用。你也可以用浏览器添加到主屏幕功能，方便下次快速打开。</div>
+      </div>
+    </section>
+
+    <section style="margin-top: 2.6rem; text-align: center;">
+      <p style="margin-bottom: 0.8rem;">如果你对以上功能感兴趣，可以自己体验一下：</p>
+      <a href="https://m-uedsport.com" class="button-mild">ued体育</a>
+    </section>
+
+    <footer>
+      <span>本介绍页为独立展示，与目标站点无商业关联。信息仅供参考，请理性判断。</span>
+    </footer>
+  </div>
+</body>
+</html>
